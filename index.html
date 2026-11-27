@@ -1027,7 +1027,18 @@
       border: 1px solid #ecdde0;
       border-radius: 12px;
       background: rgba(255, 255, 255, .88);
+      color: inherit;
+      text-decoration: none;
+      cursor: pointer;
+      transition: box-shadow .2s ease, transform .2s ease;
     }
+
+    .venue-card:hover {
+      box-shadow: 0 6px 16px rgba(125, 64, 81, .16);
+      transform: translateY(-1px);
+    }
+
+    .venue-card:focus-visible { outline: 2px solid #c36b7d; outline-offset: 3px; }
 
     .map-illustration {
       width: 76px;
@@ -1055,7 +1066,7 @@
       text-decoration: none;
     }
 
-    .venue-link:hover { text-decoration: underline; }
+    .venue-card:hover .venue-link { text-decoration: underline; }
 
     .phone-closing {
       display: flex;
@@ -1214,7 +1225,7 @@
               <p class="phone-intro">Mong bạn đến chung vui trong ngày đặc biệt, khép lại một hành trình và mở ra những ước mơ mới.</p>
             </header>
 
-            <section class="venue-card" aria-label="Địa điểm tổ chức">
+            <a class="venue-card" href="https://www.google.com/maps/search/?api=1&amp;query=HUTECH+Thu+Duc+Campus+Khu+C%C3%B4ng+ngh%E1%BB%87+cao+TP.HCM" target="_blank" rel="noopener noreferrer" aria-label="Mở bản đồ đến Hội trường E3-05.01, HUTECH">
               <div class="map-illustration" aria-hidden="true">
                 <svg viewBox="0 0 152 132" fill="none">
                   <rect width="152" height="132" fill="#E8F0E4"/>
@@ -1229,9 +1240,9 @@
                 <span class="venue-kicker">THỨ BẢY · 8H00</span>
                 <strong>Hội trường E3-05.01</strong>
                 <small>Phân khu Đào tạo E1, Khu Công nghệ cao, Phường Tăng Nhơn Phú, TP. HCM</small>
-                <a class="venue-link" href="https://www.google.com/maps/search/?api=1&amp;query=HUTECH+Thu+Duc+Campus+Khu+C%C3%B4ng+ngh%E1%BB%87+cao+TP.HCM" target="_blank" rel="noopener noreferrer">⌖ Mở bản đồ ↗</a>
+                <span class="venue-link">⌖ Chạm để mở bản đồ ↗</span>
               </div>
-            </section>
+            </a>
 
             <div class="stage-two-poster">
               <img src="graduation-photo.jpg" alt="Poster mời lễ tốt nghiệp của Nguyễn Văn Ngọc">

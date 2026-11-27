@@ -1,0 +1,1268 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#07152f">
+  <title>Thư mời lễ tốt nghiệp · Nguyễn Văn Ngọc</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+      --navy: #07152f;
+      --blue: #123d83;
+      --blue-bright: #2672f5;
+      --gold: #f5d477;
+      --gold-pale: #fff1bd;
+      --white: #fffaf0;
+      --muted: #c2cce0;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      min-width: 320px;
+      min-height: 100vh;
+      margin: 0;
+      overflow-x: hidden;
+      background:
+        radial-gradient(ellipse at 50% 10%, rgba(37, 103, 210, .32), transparent 42rem),
+        radial-gradient(ellipse at 12% 90%, rgba(17, 72, 143, .2), transparent 34rem),
+        var(--navy);
+      color: var(--white);
+      font-family: "Be Vietnam Pro", sans-serif;
+    }
+
+    body::before {
+      position: fixed;
+      z-index: -1;
+      inset: 0;
+      background-image: radial-gradient(rgba(255,255,255,.55) .7px, transparent .9px);
+      background-size: 46px 46px;
+      content: "";
+      opacity: .17;
+      pointer-events: none;
+    }
+
+    .opening-screen {
+      position: fixed;
+      z-index: 10;
+      inset: 0;
+      display: grid;
+      align-content: center;
+      justify-items: center;
+      gap: 24px;
+      padding: 24px;
+      overflow: hidden;
+      opacity: 1;
+      transition: opacity .65s ease, visibility .65s ease;
+    }
+
+    .opening-badges {
+      position: absolute;
+      z-index: 2;
+      top: max(20px, env(safe-area-inset-top));
+      right: max(20px, env(safe-area-inset-right));
+      left: max(20px, env(safe-area-inset-left));
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      pointer-events: none;
+    }
+
+    .opening-avatar {
+      width: 58px;
+      height: 58px;
+      overflow: hidden;
+      border: 2px solid rgba(255, 232, 173, .9);
+      border-radius: 50%;
+      background: #e7f2ff;
+      box-shadow: 0 5px 18px rgba(0, 0, 0, .35), 0 0 0 4px rgba(245, 212, 119, .12);
+      object-fit: cover;
+      object-position: center 14%;
+    }
+
+    .opening-logo {
+      display: block;
+      width: min(34vw, 150px);
+      height: auto;
+      padding: 4px 6px;
+      border: 1px solid rgba(245, 212, 119, .55);
+      border-radius: 9px;
+      background: #fff;
+      box-shadow: 0 5px 18px rgba(0, 0, 0, .28);
+    }
+
+    .firework {
+      position: absolute;
+      z-index: 1;
+      width: clamp(48px, 14vw, 76px);
+      height: auto;
+      overflow: visible;
+      filter: drop-shadow(0 0 8px rgba(255, 222, 130, .72));
+      animation: firework-pop 2.8s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    .firework-left { top: 17%; left: 9%; }
+    .firework-right { top: 20%; right: 9%; width: clamp(40px, 11vw, 62px); animation-delay: 1.2s; }
+
+    .opening-banner {
+      position: absolute;
+      z-index: 2;
+      right: 0;
+      bottom: max(22px, env(safe-area-inset-bottom));
+      left: 0;
+      display: flex;
+      width: min(88vw, 450px);
+      min-height: 58px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 0 auto;
+      padding: 9px 16px;
+      border: 1px solid rgba(255, 242, 197, .88);
+      border-radius: 7px;
+      background: linear-gradient(180deg, #fff0bc, #e0b858 56%, #c99738);
+      box-shadow: 0 9px 24px rgba(0, 0, 0, .35), inset 0 1px 0 rgba(255, 255, 255, .72);
+      color: #172a50;
+      isolation: isolate;
+      text-align: center;
+    }
+
+    .opening-banner::before, .opening-banner::after {
+      position: absolute;
+      z-index: -1;
+      top: calc(100% - 7px);
+      width: 25px;
+      height: 22px;
+      background: linear-gradient(180deg, #bd8a2f, #8f6322);
+      clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 77%, 0 100%);
+      content: "";
+    }
+
+    .opening-banner::before { left: 15px; }
+    .opening-banner::after { right: 15px; }
+
+    .banner-spark { color: #986821; font-size: 19px; }
+
+    .banner-copy { display: flex; min-width: 0; flex: 1; flex-direction: column; gap: 3px; }
+    .banner-copy strong { font-size: 10px; font-weight: 700; letter-spacing: .16em; }
+    .banner-copy small { font-size: 9px; font-weight: 600; letter-spacing: .08em; }
+
+    .opening-device {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      width: min(76vw, 295px);
+      justify-items: center;
+      padding-bottom: 24px;
+    }
+
+    .opening-phone {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      padding: 6px;
+      border: 1px solid rgba(255, 255, 255, .86);
+      border-radius: 35px;
+      background: linear-gradient(140deg, #f8f6f1, #9299a8 18%, #202432 50%, #555b69 88%, #dadde1);
+      box-shadow: 0 22px 48px rgba(0, 0, 0, .48), inset 0 0 0 2px rgba(255, 255, 255, .16);
+      color: #382b35;
+      cursor: pointer;
+      transition: opacity .55s ease, transform .65s cubic-bezier(.2,.8,.2,1);
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .opening-phone:focus-visible { outline: 2px solid var(--gold-pale); outline-offset: 7px; }
+
+    .opening-phone-screen {
+      display: flex;
+      min-height: 382px;
+      flex-direction: column;
+      align-items: center;
+      padding: 17px 15px 20px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, .92);
+      border-radius: 29px;
+      background:
+        radial-gradient(circle at 90% 8%, rgba(245, 196, 206, .55), transparent 34%),
+        linear-gradient(180deg, #fffdfa, #fff4f4 60%, #fffaf5);
+      text-align: center;
+    }
+
+    .preview-status {
+      display: flex;
+      width: 100%;
+      align-items: center;
+      justify-content: space-between;
+      color: #776a71;
+      font-size: 7px;
+      font-weight: 700;
+      letter-spacing: .12em;
+    }
+
+    .preview-status b { color: #a64b62; font-size: 10px; }
+    .preview-kicker { margin: 22px 0 5px; color: #a04b61; font-size: 8px; font-weight: 700; letter-spacing: .25em; }
+    .preview-title { color: #3b2c36; font-family: "Playfair Display", Georgia, serif; font-size: 22px; font-weight: 700; line-height: 1.1; }
+    .preview-name { margin-top: 5px; color: #a3435b; font-family: "Playfair Display", Georgia, serif; font-size: 17px; font-weight: 600; }
+
+    .preview-envelope {
+      width: 132px;
+      height: 97px;
+      margin: 23px 0 15px;
+      overflow: visible;
+      filter: drop-shadow(0 7px 7px rgba(88, 52, 60, .18));
+    }
+
+    .preview-date {
+      padding: 7px 13px;
+      border: 1px solid rgba(163, 67, 91, .2);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, .76);
+      color: #89515e;
+      font-size: 8px;
+      font-weight: 700;
+      letter-spacing: .12em;
+    }
+
+    .preview-open {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      margin-top: auto;
+      padding-top: 18px;
+      color: #a3435b;
+      font-size: 8px;
+      font-weight: 700;
+      letter-spacing: .16em;
+    }
+
+    .preview-open span { color: #d29d3f; }
+
+    .opening-podium {
+      position: relative;
+      z-index: 0;
+      width: 83%;
+      height: 25px;
+      margin-top: -1px;
+      border: 1px solid rgba(242, 188, 135, .8);
+      border-radius: 7px 7px 50% 50% / 8px 8px 45% 45%;
+      background: linear-gradient(180deg, #b43e48, #7d1d2b 68%, #501822);
+      box-shadow: 0 12px 24px rgba(0, 0, 0, .4), inset 0 2px 0 rgba(255, 215, 170, .52);
+      transform: perspective(200px) rotateX(-8deg);
+      transition: opacity .45s ease, transform .55s ease;
+    }
+
+    .opening-podium::before {
+      position: absolute;
+      top: -7px;
+      right: 6px;
+      left: 6px;
+      height: 12px;
+      border: 1px solid rgba(255, 222, 169, .9);
+      border-radius: 50%;
+      background: linear-gradient(180deg, #e0a567, #9c343e);
+      content: "";
+    }
+
+    .opening-screen.is-opening .opening-phone { opacity: 0; transform: perspective(900px) rotateY(-12deg) translateY(-14px) scale(.94); }
+    .opening-screen.is-opening .opening-podium { opacity: 0; transform: perspective(200px) rotateX(-8deg) scaleX(.85); }
+
+    .opening-screen::before {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: min(90vw, 560px);
+      aspect-ratio: 1;
+      border: 1px solid rgba(245, 212, 119, .1);
+      border-radius: 50%;
+      content: "";
+      pointer-events: none;
+      transform: translate(-50%, -50%);
+      box-shadow: 0 0 0 30px rgba(245, 212, 119, .025), 0 0 0 70px rgba(245, 212, 119, .018);
+    }
+
+    .opening-screen.is-dismissed {
+      visibility: hidden;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .envelope {
+      position: relative;
+      z-index: 1;
+      width: min(86vw, 390px);
+      aspect-ratio: 1.34;
+      padding: 0;
+      overflow: visible;
+      border: 0;
+      background: none;
+      color: inherit;
+      cursor: pointer;
+      filter: drop-shadow(0 24px 38px rgba(0, 0, 0, .48));
+      perspective: 1000px;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .envelope:focus-visible {
+      outline: 2px solid var(--gold-pale);
+      outline-offset: 9px;
+      border-radius: 16px;
+    }
+
+    .envelope-back {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      border: 1px solid rgba(255, 232, 173, .75);
+      border-radius: 14px;
+      background: rgba(10, 31, 65, .12);
+      box-shadow: inset 0 0 0 5px rgba(255, 255, 255, .035);
+    }
+
+    .envelope-back::after {
+      position: absolute;
+      z-index: 9;
+      inset: 8px;
+      border: 1px solid rgba(245, 212, 119, .32);
+      border-radius: 8px;
+      content: "";
+      pointer-events: none;
+    }
+
+    .envelope-letter {
+      position: absolute;
+      z-index: 2;
+      right: 8%;
+      bottom: 5%;
+      left: 8%;
+      display: flex;
+      height: 78%;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      border: 1px solid rgba(176, 138, 62, .4);
+      border-radius: 8px;
+      background: linear-gradient(150deg, #fffdf6, #f3e8cd);
+      color: #80621f;
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: clamp(14px, 4vw, 19px);
+      font-style: italic;
+      box-shadow: 0 3px 12px rgba(0, 0, 0, .18);
+      transform: translateY(110%);
+      transition: transform .85s cubic-bezier(.2,.8,.2,1);
+    }
+
+    .envelope-letter strong {
+      font-size: .88em;
+      font-style: normal;
+      font-weight: 600;
+    }
+
+    .envelope-pocket {
+      position: absolute;
+      z-index: 4;
+      inset: 0;
+      background: linear-gradient(145deg, rgba(29, 75, 138, .14), rgba(16, 46, 96, .24) 68%, rgba(24, 63, 118, .17));
+      clip-path: polygon(0 0, 50% 57%, 100% 0, 100% 100%, 0 100%);
+      transition: transform .5s ease;
+    }
+
+    .envelope-pocket::after {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, transparent 49.7%, rgba(255, 232, 173, .38) 50%, transparent 50.5%);
+      content: "";
+    }
+
+    .envelope-flap {
+      position: absolute;
+      z-index: 5;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 58%;
+      border: 1px solid rgba(255, 232, 173, .68);
+      background: linear-gradient(155deg, rgba(40, 91, 156, .2), rgba(24, 61, 117, .26));
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      transform-origin: top center;
+      backface-visibility: hidden;
+      transition: transform .75s cubic-bezier(.2,.7,.2,1), opacity .4s ease;
+    }
+
+    .envelope-seal {
+      position: absolute;
+      z-index: 8;
+      bottom: 14%;
+      left: 50%;
+      display: grid;
+      width: 42px;
+      height: 42px;
+      place-items: center;
+      border: 1px solid rgba(255, 241, 189, .9);
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #ffedb2, #c28d2e 75%);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, .25);
+      color: #6b4811;
+      font-size: 19px;
+      transform: translateX(-50%);
+      transition: opacity .3s ease, transform .3s ease;
+    }
+
+    .envelope:hover .envelope-seal { transform: translateX(-50%) scale(1.08); }
+
+    .opening-screen.is-opening .envelope-flap {
+      opacity: .8;
+      transform: rotateX(180deg);
+    }
+
+    .opening-screen.is-opening .envelope-letter {
+      z-index: 7;
+      transform: translateY(-45%) scale(1.03);
+    }
+
+    .opening-screen.is-opening .envelope-seal {
+      opacity: 0;
+      transform: translate(-50%, 10px) scale(.7);
+    }
+
+    .opening-hint {
+      position: relative;
+      z-index: 1;
+      margin: 0;
+      color: var(--gold-pale);
+      font-size: 12px;
+      letter-spacing: .12em;
+      animation: hint-glow 2s ease-in-out infinite;
+    }
+
+    .invitation[hidden] { display: none; }
+
+    .invitation {
+      position: relative;
+      width: min(1120px, calc(100% - 40px));
+      margin: 42px auto;
+      padding: clamp(20px, 4vw, 46px);
+      overflow: hidden;
+      border: 1px solid rgba(245, 212, 119, .4);
+      border-radius: 28px;
+      background:
+        linear-gradient(145deg, #163d72, #0b2148 54%, #07152f);
+      box-shadow: 0 30px 100px rgba(0, 0, 0, .4), inset 0 0 50px rgba(59, 120, 213, .09);
+      isolation: isolate;
+    }
+
+    .invitation.is-visible { animation: invite-reveal .8s cubic-bezier(.2,.8,.2,1) both; }
+
+    .invitation::before {
+      position: absolute;
+      z-index: -1;
+      inset: 0;
+      background: linear-gradient(145deg, rgba(18, 61, 131, .18), transparent 60%);
+      content: "";
+      pointer-events: none;
+    }
+
+    .sparkles { position: absolute; z-index: -1; inset: 0; overflow: hidden; pointer-events: none; }
+    .sparkles i {
+      position: absolute;
+      top: var(--top);
+      left: var(--left);
+      width: var(--size);
+      height: var(--size);
+      border-radius: 50%;
+      background: var(--gold-pale);
+      box-shadow: 0 0 12px 3px rgba(255, 230, 160, .45);
+      animation: twinkle var(--duration) ease-in-out var(--delay) infinite;
+    }
+
+    .sparkles i:nth-child(3n) { background: #cce4ff; box-shadow: 0 0 12px 3px rgba(128, 185, 255, .45); }
+
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .invitation-copy {
+      width: min(100%, 660px);
+      margin: 0 auto;
+      padding: 14px 0;
+      text-align: center;
+      animation: fade-up .85s .16s both;
+    }
+
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 0 0 18px;
+      color: var(--gold);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: .24em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      width: 32px;
+      height: 1px;
+      background: var(--gold);
+      content: "";
+    }
+
+    h1 {
+      margin: 0;
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: clamp(36px, 5.2vw, 62px);
+      font-weight: 600;
+      letter-spacing: -.035em;
+      line-height: 1.08;
+      text-wrap: balance;
+    }
+
+    .name {
+      display: block;
+      margin-top: 12px;
+      color: var(--gold-pale);
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: clamp(25px, 3.2vw, 37px);
+      font-weight: 500;
+    }
+
+    .message {
+      max-width: 490px;
+      margin: 20px auto 24px;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 300;
+      line-height: 1.9;
+    }
+
+    .event-details {
+      display: grid;
+      gap: 12px;
+      margin: 0;
+    }
+
+    .detail {
+      display: grid;
+      grid-template-columns: 42px 1fr;
+      align-items: center;
+      gap: 14px;
+      padding: 14px 16px;
+      border: 1px solid rgba(255, 255, 255, .1);
+      border-radius: 14px;
+      background: rgba(5, 17, 41, .58);
+      transition: transform .25s ease, border-color .25s ease, background .25s ease;
+    }
+
+    .detail:hover {
+      transform: translateY(-2px);
+      border-color: rgba(245, 212, 119, .45);
+      background: rgba(255, 255, 255, .085);
+    }
+
+    .detail-icon {
+      display: grid;
+      width: 42px;
+      height: 42px;
+      place-items: center;
+      border: 1px solid rgba(245, 212, 119, .28);
+      border-radius: 12px;
+      background: rgba(245, 212, 119, .09);
+      color: var(--gold);
+      font-size: 19px;
+    }
+
+    .detail dt {
+      margin-bottom: 4px;
+      color: var(--gold);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+
+    .detail dd {
+      margin: 0;
+      color: var(--white);
+      font-size: 13px;
+      line-height: 1.65;
+    }
+
+    .address {
+      display: block;
+      margin-top: 4px;
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .map-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 21px;
+      padding: 12px 19px;
+      border: 1px solid rgba(245, 212, 119, .55);
+      border-radius: 999px;
+      background: linear-gradient(135deg, #f8df99, #d5a944);
+      box-shadow: 0 8px 26px rgba(213, 169, 68, .18);
+      color: #172343;
+      font-size: 12px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform .25s ease, box-shadow .25s ease;
+    }
+
+    .map-link:hover { transform: translateY(-2px); box-shadow: 0 12px 32px rgba(213, 169, 68, .3); }
+
+    .footer {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 13px;
+      margin-top: 34px;
+      color: rgba(255, 241, 189, .78);
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 14px;
+      font-style: italic;
+      text-align: center;
+    }
+
+    .footer::before, .footer::after { width: min(12vw, 100px); height: 1px; background: linear-gradient(90deg, transparent, rgba(245, 212, 119, .6)); content: ""; }
+    .footer::after { transform: rotate(180deg); }
+
+    .closing-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) clamp(72px, 20vw, 104px);
+      align-items: center;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .closing-row .footer {
+      min-width: 0;
+      margin-top: 0;
+      gap: 8px;
+      font-size: clamp(10px, 1.2vw, 13px);
+    }
+
+    .closing-row .footer::before, .closing-row .footer::after { width: min(7vw, 36px); }
+
+    .closing-sticker {
+      display: block;
+      width: 100%;
+      height: auto;
+      border: 2px solid rgba(255, 255, 255, .9);
+      border-radius: 10px;
+      background: #fff;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, .28);
+      transform: rotate(3deg);
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: .16; transform: scale(.65); }
+      50% { opacity: .95; transform: scale(1.25); }
+    }
+
+    @keyframes fade-up {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes hint-glow {
+      0%, 100% { opacity: .62; }
+      50% { opacity: 1; }
+    }
+
+    @keyframes invite-reveal {
+      from { opacity: 0; transform: translateY(18px) scale(.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @keyframes firework-pop {
+      0%, 100% { opacity: .48; transform: scale(.8) rotate(-8deg); }
+      50% { opacity: 1; transform: scale(1.08) rotate(8deg); }
+    }
+
+    @media (max-width: 760px) {
+      body { min-height: 100svh; }
+      body.invite-opened {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+      .invite-opened .invitation { margin: auto 10px; }
+      .invitation {
+        width: min(560px, calc(100% - 20px));
+        margin: 10px auto;
+        padding: 20px 16px;
+        border-radius: 20px;
+      }
+      .opening-screen { gap: 20px; padding: 20px; }
+      .opening-badges { top: max(16px, env(safe-area-inset-top)); right: 16px; left: 16px; }
+      .opening-avatar { width: 48px; height: 48px; }
+      .opening-logo { width: min(34vw, 130px); }
+      .firework-left { top: 16%; left: 7%; }
+      .firework-right { top: 18%; right: 7%; }
+      .opening-banner { bottom: max(20px, env(safe-area-inset-bottom)); min-height: 54px; gap: 8px; padding: 8px 11px; }
+      .banner-copy strong { font-size: 9px; letter-spacing: .12em; }
+      .banner-copy small { font-size: 8px; }
+      .banner-spark { font-size: 16px; }
+      .opening-device { width: min(76vw, 280px); padding-bottom: 22px; }
+      .opening-phone { padding: 5px; border-radius: 32px; }
+      .opening-phone-screen { min-height: 350px; padding: 15px 12px 17px; border-radius: 27px; }
+      .preview-kicker { margin-top: 18px; }
+      .preview-envelope { width: 120px; height: 89px; margin: 20px 0 13px; }
+      .preview-title { font-size: 20px; }
+      .preview-name { font-size: 16px; }
+      .envelope { width: min(86vw, 360px); }
+      .envelope-seal { width: 38px; height: 38px; }
+      .layout { grid-template-columns: minmax(0, 1fr); gap: 21px; }
+      .invitation-copy { padding: 0; text-align: center; }
+      .eyebrow { justify-content: center; gap: 8px; margin-bottom: 12px; font-size: 8px; letter-spacing: .14em; }
+      .eyebrow::before { width: 20px; flex: 0 0 20px; }
+      h1 { font-size: clamp(34px, 9vw, 46px); }
+      .name { margin-top: 8px; font-size: clamp(25px, 7vw, 32px); }
+      .message { margin: 12px auto 16px; font-size: 12px; line-height: 1.75; }
+      .event-details { text-align: left; }
+      .detail { grid-template-columns: 36px minmax(0, 1fr); gap: 10px; padding: 11px; border-radius: 12px; }
+      .detail-icon { width: 36px; height: 36px; border-radius: 10px; font-size: 17px; }
+      .detail dt { font-size: 9px; }
+      .detail dd { font-size: 12px; line-height: 1.55; }
+      .address { font-size: 10px; }
+      .map-link { margin-top: 16px; padding: 11px 17px; }
+      .footer { gap: 9px; margin-top: 21px; font-size: 11px; }
+      .footer::before, .footer::after { width: 9vw; }
+      .closing-row { grid-template-columns: minmax(0, 1fr) clamp(66px, 20vw, 86px); gap: 7px; margin-top: 16px; }
+      .closing-row .footer { margin-top: 0; gap: 6px; font-size: 10px; }
+      .closing-row .footer::before, .closing-row .footer::after { width: min(5vw, 20px); }
+    }
+
+    @media (max-width: 360px) {
+      .invitation { padding: 17px 13px; }
+      .layout { gap: 18px; }
+      .eyebrow { font-size: 7px; }
+      .detail { gap: 8px; padding: 10px; }
+      .detail dd { font-size: 11px; }
+      .closing-row { grid-template-columns: minmax(0, 1fr) 62px; gap: 5px; }
+      .closing-row .footer { font-size: 9px; }
+      .closing-row .footer::before, .closing-row .footer::after { width: 12px; }
+    }
+
+    .invitation {
+      display: grid;
+      width: 100%;
+      min-height: 100vh;
+      place-items: center;
+      margin: 0;
+      padding: 24px 16px 30px;
+      overflow-x: hidden;
+      overflow-y: auto;
+      border: 0;
+      border-radius: 0;
+      background:
+        radial-gradient(ellipse at 50% 42%, rgba(45, 70, 111, .55), transparent 34rem),
+        linear-gradient(160deg, #101a2d, #070d18 65%, #11172a);
+      box-shadow: none;
+      isolation: isolate;
+    }
+
+    .invite-opened .invitation { margin: 0; }
+    .invitation::before { display: none; }
+    .invitation.is-visible { animation: invite-reveal .8s cubic-bezier(.2,.8,.2,1) both; }
+
+    .device-stage {
+      display: grid;
+      width: min(100%, 440px);
+      justify-items: center;
+      align-self: center;
+      padding-bottom: 30px;
+    }
+
+    .phone-shell {
+      position: relative;
+      z-index: 1;
+      width: min(100%, 360px);
+      padding: 7px;
+      border: 1px solid rgba(255, 255, 255, .78);
+      border-radius: 43px;
+      background: linear-gradient(140deg, #f8f6f1, #aeb4c0 12%, #404555 25%, #171a26 55%, #555b69 88%, #dadde1);
+      box-shadow: 0 25px 65px rgba(0, 0, 0, .56), inset 0 0 0 2px rgba(255, 255, 255, .16);
+      animation: phone-rise .9s cubic-bezier(.2,.8,.2,1) both, phone-float 5s ease-in-out 1s infinite;
+    }
+
+    .phone-screen {
+      position: relative;
+      padding: 13px 15px 15px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, .9);
+      border-radius: 36px;
+      background: linear-gradient(180deg, #fffdf9, #fff5f5 54%, #fffaf5);
+      color: #382b35;
+      isolation: isolate;
+    }
+
+    .phone-screen::before {
+      position: absolute;
+      z-index: -1;
+      top: -110px;
+      right: -100px;
+      width: 250px;
+      height: 250px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(247, 200, 207, .58), rgba(247, 200, 207, 0));
+      content: "";
+    }
+
+    .device-status {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 1px 5px 13px;
+      color: #6a5a66;
+      font-size: 8px;
+      font-weight: 700;
+      letter-spacing: .12em;
+    }
+
+    .device-status .status-mark { color: #a64b62; font-size: 12px; }
+
+    .phone-heading { text-align: center; }
+    .phone-kicker {
+      margin: 0 0 5px;
+      color: #a04b61;
+      font-size: 8px;
+      font-weight: 700;
+      letter-spacing: .22em;
+    }
+
+    .phone-heading h1 {
+      margin: 0;
+      color: #362833;
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: clamp(20px, 6vw, 25px);
+      font-weight: 600;
+      letter-spacing: -.02em;
+      line-height: 1.12;
+    }
+
+    .phone-name {
+      display: block;
+      margin-top: 3px;
+      color: #a3435b;
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 16px;
+      font-weight: 600;
+    }
+
+    .phone-intro {
+      max-width: 265px;
+      margin: 7px auto 0;
+      color: #796a74;
+      font-size: 9px;
+      line-height: 1.5;
+      text-align: center;
+    }
+
+    .calendar-card {
+      margin-top: 12px;
+      padding: 10px 11px 9px;
+      border: 1px solid #f1dce0;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, .88);
+      box-shadow: 0 5px 16px rgba(125, 64, 81, .08);
+    }
+
+    .calendar-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 7px;
+      color: #775c68;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: .12em;
+    }
+
+    .calendar-heading strong { color: #a3435b; font-size: 10px; }
+
+    .calendar-weekdays, .calendar-days {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 3px;
+      text-align: center;
+    }
+
+    .calendar-weekdays { margin-bottom: 3px; color: #ae8e99; font-size: 7px; font-weight: 700; }
+
+    .calendar-days span {
+      position: relative;
+      display: grid;
+      min-width: 0;
+      aspect-ratio: 1;
+      place-items: center;
+      border-radius: 50%;
+      color: #594b55;
+      font-size: 8px;
+    }
+
+    .calendar-days .calendar-empty { visibility: hidden; }
+    .calendar-days .event-day {
+      background: linear-gradient(145deg, #c36b7d, #98394f);
+      box-shadow: 0 3px 8px rgba(152, 57, 79, .24);
+      color: #fff;
+      font-weight: 700;
+    }
+
+    .calendar-days .event-day::after {
+      position: absolute;
+      top: -5px;
+      right: -2px;
+      color: #d65b72;
+      content: "♥";
+      font-size: 8px;
+    }
+
+    .countdown {
+      margin-top: 12px;
+      text-align: center;
+    }
+
+    .countdown-title {
+      margin: 0 0 7px;
+      color: #8d5b68;
+      font-size: 8px;
+      font-weight: 700;
+      letter-spacing: .16em;
+    }
+
+    .countdown-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+
+    .countdown-cell {
+      display: flex;
+      min-height: 46px;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1px;
+      border: 1px solid rgba(255, 255, 255, .18);
+      border-radius: 8px;
+      background: linear-gradient(145deg, #9b4056, #762c42);
+      color: #fff9f1;
+      box-shadow: 0 4px 9px rgba(116, 41, 63, .18);
+    }
+
+    .countdown-cell strong { font-family: "Playfair Display", Georgia, serif; font-size: 18px; line-height: 1; }
+    .countdown-cell small { color: #f4dce0; font-size: 6px; font-weight: 700; letter-spacing: .1em; }
+
+    .venue-card {
+      display: grid;
+      grid-template-columns: 76px minmax(0, 1fr);
+      align-items: center;
+      gap: 10px;
+      margin-top: 12px;
+      padding: 7px;
+      border: 1px solid #ecdde0;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, .88);
+    }
+
+    .map-illustration {
+      width: 76px;
+      height: 66px;
+      overflow: hidden;
+      border-radius: 8px;
+      background: #e6efe2;
+    }
+
+    .map-illustration svg { display: block; width: 100%; height: 100%; }
+
+    .venue-copy { min-width: 0; }
+    .venue-kicker { display: block; margin-bottom: 3px; color: #a45368; font-size: 7px; font-weight: 700; letter-spacing: .14em; }
+    .venue-copy strong { display: block; color: #40313b; font-size: 9px; line-height: 1.35; }
+    .venue-copy small { display: block; margin-top: 3px; color: #786b73; font-size: 7px; line-height: 1.4; }
+
+    .venue-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      margin-top: 5px;
+      color: #a3435b;
+      font-size: 8px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .venue-link:hover { text-decoration: underline; }
+
+    .phone-closing {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin: 10px 3px 0;
+      color: #896f78;
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 9px;
+      font-style: italic;
+    }
+
+    .phone-closing img {
+      width: 78px;
+      height: auto;
+      border: 1px solid #fff;
+      border-radius: 7px;
+      background: #fff;
+      box-shadow: 0 3px 9px rgba(61, 43, 51, .16);
+      transform: rotate(3deg);
+    }
+
+    .phone-podium {
+      position: relative;
+      z-index: 0;
+      width: min(82%, 290px);
+      height: 31px;
+      margin-top: -2px;
+      border: 1px solid rgba(242, 188, 135, .8);
+      border-radius: 7px 7px 50% 50% / 8px 8px 45% 45%;
+      background: linear-gradient(180deg, #b43e48, #7d1d2b 68%, #501822);
+      box-shadow: 0 12px 24px rgba(0, 0, 0, .42), inset 0 2px 0 rgba(255, 215, 170, .52);
+      transform: perspective(200px) rotateX(-8deg);
+    }
+
+    .phone-podium::before {
+      position: absolute;
+      top: -7px;
+      right: 6px;
+      left: 6px;
+      height: 12px;
+      border: 1px solid rgba(255, 222, 169, .9);
+      border-radius: 50%;
+      background: linear-gradient(180deg, #e0a567, #9c343e);
+      content: "";
+    }
+
+    @keyframes phone-rise {
+      from { opacity: 0; transform: translateY(28px) scale(.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @keyframes phone-float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-4px); }
+    }
+
+    @media (max-width: 760px) {
+      .invitation,
+      .invite-opened .invitation {
+        width: 100%;
+        min-height: 100svh;
+        margin: 0;
+        padding: 18px 12px 24px;
+        border: 0;
+        border-radius: 0;
+      }
+
+      .device-stage { width: min(100%, 400px); padding-bottom: 25px; }
+      .phone-shell { width: min(100%, 350px); padding: 6px; border-radius: 38px; }
+      .phone-screen { padding: 11px 12px 13px; border-radius: 32px; }
+      .device-status { margin-bottom: 10px; }
+      .calendar-card { margin-top: 10px; padding: 8px 9px; }
+      .calendar-weekdays, .calendar-days { gap: 2px; }
+      .calendar-days span { font-size: 7px; }
+      .countdown { margin-top: 10px; }
+      .countdown-cell { min-height: 42px; }
+      .venue-card { grid-template-columns: 70px minmax(0, 1fr); gap: 8px; margin-top: 10px; }
+      .map-illustration { width: 70px; height: 62px; }
+      .phone-podium { height: 27px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <section class="opening-screen" id="openingScreen" aria-label="Thư mời đang đóng">
+    <div class="opening-badges">
+      <img class="opening-avatar" src="graduation-portrait.jpg" alt="Chân dung Nguyễn Văn Ngọc">
+      <img class="opening-logo" src="hutech-logo.jpg" alt="HUTECH">
+    </div>
+    <svg class="firework firework-left" viewBox="0 0 100 100" aria-hidden="true">
+      <g fill="none" stroke="#fff1bd" stroke-linecap="round" stroke-width="2.5">
+        <path d="M50 5v17m0 56v17M5 50h17m56 0h17M18 18l12 12m40 40 12 12m0-64L70 30M30 70 18 82"/>
+        <path d="M50 29v8m0 26v8M29 50h8m26 0h8M35 35l6 6m18 18 6 6m0-30-6 6m-18 18-6 6" stroke="#f5d477" stroke-width="3"/>
+      </g>
+      <circle cx="50" cy="50" r="4" fill="#fff"/>
+    </svg>
+    <svg class="firework firework-right" viewBox="0 0 100 100" aria-hidden="true">
+      <g fill="none" stroke="#f7b7c8" stroke-linecap="round" stroke-width="2.5">
+        <path d="M50 5v17m0 56v17M5 50h17m56 0h17M18 18l12 12m40 40 12 12m0-64L70 30M30 70 18 82"/>
+        <path d="M50 29v8m0 26v8M29 50h8m26 0h8M35 35l6 6m18 18 6 6m0-30-6 6m-18 18-6 6" stroke="#fff1bd" stroke-width="3"/>
+      </g>
+      <circle cx="50" cy="50" r="4" fill="#fff"/>
+    </svg>
+    <div class="opening-banner">
+      <span class="banner-spark" aria-hidden="true">✦</span>
+      <span class="banner-copy">
+        <strong>HUTECH · LỄ TỐT NGHIỆP</strong>
+        <small>NGUYỄN VĂN NGỌC · 05.12.2026</small>
+      </span>
+      <span class="banner-spark" aria-hidden="true">✦</span>
+    </div>
+    <div class="opening-device">
+      <button class="opening-phone" id="openEnvelope" type="button" aria-label="Chạm để mở thư mời tốt nghiệp" aria-expanded="false" aria-controls="invitation">
+        <span class="opening-phone-screen">
+          <span class="preview-status"><span>HUTECH · VIỆT NHẬT</span><b aria-hidden="true">● ● ●</b></span>
+          <span class="preview-kicker">TRÂN TRỌNG KÍNH MỜI</span>
+          <span class="preview-title">LỄ TỐT NGHIỆP</span>
+          <span class="preview-name">Nguyễn Văn Ngọc</span>
+          <svg class="preview-envelope" viewBox="0 0 132 97" fill="none" aria-hidden="true">
+            <rect x="7" y="21" width="118" height="70" rx="8" fill="#F5E3DE" stroke="#B76576" stroke-width="2"/>
+            <path d="M8 29 66 66l58-37M8 83l38-34m78 34L86 49" stroke="#B76576" stroke-width="2"/>
+            <path d="M8 22 66 63l58-41" fill="#E8C6C3" stroke="#B76576" stroke-width="2"/>
+            <circle cx="66" cy="63" r="13" fill="#D6A94D" stroke="#FFF1BD" stroke-width="2"/>
+            <text x="66" y="68" fill="#79571D" font-size="15" font-family="Georgia,serif" text-anchor="middle">✦</text>
+          </svg>
+          <span class="preview-date">THỨ BẢY · 05.12.2026</span>
+          <span class="preview-open"><span>✦</span> CHẠM ĐỂ MỞ THƯ <span>✦</span></span>
+        </span>
+      </button>
+      <div class="opening-podium" aria-hidden="true"></div>
+    </div>
+    <p class="opening-hint">Chạm vào màn hình để xem thiệp</p>
+  </section>
+
+  <main class="invitation" id="invitation" hidden aria-hidden="true">
+    <div class="device-stage">
+      <div class="phone-shell">
+        <div class="phone-screen">
+          <div class="device-status">
+            <span>HUTECH · VIỆT NHẬT</span>
+            <span class="status-mark" aria-hidden="true">● ● ●</span>
+          </div>
+
+          <header class="phone-heading">
+            <p class="phone-kicker">TRÂN TRỌNG KÍNH MỜI</p>
+            <h1 id="invitation-title">LỄ TỐT NGHIỆP</h1>
+            <span class="phone-name">Nguyễn Văn Ngọc</span>
+            <p class="phone-intro">Mong bạn đến chung vui trong ngày đặc biệt, khép lại một hành trình và mở ra những ước mơ mới.</p>
+          </header>
+
+          <section class="calendar-card" aria-label="Lịch tháng 12 năm 2026">
+            <div class="calendar-heading"><span>THÁNG 12</span><strong>2026</strong></div>
+            <div class="calendar-weekdays" aria-hidden="true">
+              <span>CN</span><span>T2</span><span>T3</span><span>T4</span><span>T5</span><span>T6</span><span>T7</span>
+            </div>
+            <div class="calendar-days">
+              <span class="calendar-empty"></span><span>1</span><span>2</span><span>3</span><span>4</span><span class="event-day" aria-label="Ngày 5, ngày lễ tốt nghiệp">5</span><span>6</span>
+              <span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span><span>13</span>
+              <span>14</span><span>15</span><span>16</span><span>17</span><span>18</span><span>19</span><span>20</span>
+              <span>21</span><span>22</span><span>23</span><span>24</span><span>25</span><span>26</span><span>27</span>
+              <span>28</span><span>29</span><span>30</span><span>31</span><span class="calendar-empty"></span><span class="calendar-empty"></span><span class="calendar-empty"></span>
+            </div>
+          </section>
+
+          <section class="countdown" aria-label="Đếm ngược đến lễ tốt nghiệp">
+            <p class="countdown-title">ĐẾM NGƯỢC ĐẾN NGÀY TRỌNG ĐẠI</p>
+            <div class="countdown-grid">
+              <div class="countdown-cell"><strong data-countdown="days">--</strong><small>NGÀY</small></div>
+              <div class="countdown-cell"><strong data-countdown="hours">--</strong><small>GIỜ</small></div>
+              <div class="countdown-cell"><strong data-countdown="minutes">--</strong><small>PHÚT</small></div>
+              <div class="countdown-cell"><strong data-countdown="seconds">--</strong><small>GIÂY</small></div>
+            </div>
+          </section>
+
+          <section class="venue-card" aria-label="Địa điểm tổ chức">
+            <div class="map-illustration" aria-hidden="true">
+              <svg viewBox="0 0 152 132" fill="none">
+                <rect width="152" height="132" fill="#E8F0E4"/>
+                <path d="M-8 22 161 82M8 145 124-10M-5 102 161 30" stroke="#fff" stroke-width="15"/>
+                <path d="m-8 22 169 60M8 145 124-10M-5 102 161 30" stroke="#D8D6C9" stroke-width="2"/>
+                <path d="m-2 111 51-38 38 7 28-29" stroke="#8BB9D5" stroke-width="5" stroke-linecap="round"/>
+                <path d="M94 61c0-12 9-21 20-21s20 9 20 21c0 15-20 35-20 35S94 76 94 61Z" fill="#B63F56"/>
+                <circle cx="114" cy="61" r="7" fill="#FFF8F4"/>
+              </svg>
+            </div>
+            <div class="venue-copy">
+              <span class="venue-kicker">THỨ BẢY · 8H00</span>
+              <strong>Hội trường E3-05.01</strong>
+              <small>Phân khu Đào tạo E1, Khu Công nghệ cao, Phường Tăng Nhơn Phú, TP. HCM</small>
+              <a class="venue-link" href="https://www.google.com/maps/search/?api=1&amp;query=HUTECH+Thu+Duc+Campus+Khu+C%C3%B4ng+ngh%E1%BB%87+cao+TP.HCM" target="_blank" rel="noopener noreferrer">⌖ Mở bản đồ ↗</a>
+            </div>
+          </section>
+
+          <div class="phone-closing">
+            <span>Hẹn gặp bạn trong ngày vui!</span>
+            <img src="vuiyp-sticker.jpg" alt="Sticker hoạt hình thả tim">
+          </div>
+        </div>
+      </div>
+      <div class="phone-podium" aria-hidden="true"></div>
+    </div>
+  </main>
+  <script>
+    (function () {
+      const openingScreen = document.getElementById("openingScreen");
+      const openEnvelope = document.getElementById("openEnvelope");
+      const invitation = document.getElementById("invitation");
+      const invitationTitle = document.getElementById("invitation-title");
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const eventTime = new Date("2026-12-05T08:00:00+07:00").getTime();
+      const countdownValues = {
+        days: document.querySelector('[data-countdown="days"]'),
+        hours: document.querySelector('[data-countdown="hours"]'),
+        minutes: document.querySelector('[data-countdown="minutes"]'),
+        seconds: document.querySelector('[data-countdown="seconds"]')
+      };
+      let isOpening = false;
+
+      function updateCountdown() {
+        const remaining = Math.max(0, eventTime - Date.now());
+        const seconds = Math.floor(remaining / 1000);
+        countdownValues.days.textContent = String(Math.floor(seconds / 86400)).padStart(2, "0");
+        countdownValues.hours.textContent = String(Math.floor((seconds % 86400) / 3600)).padStart(2, "0");
+        countdownValues.minutes.textContent = String(Math.floor((seconds % 3600) / 60)).padStart(2, "0");
+        countdownValues.seconds.textContent = String(seconds % 60).padStart(2, "0");
+      }
+
+      updateCountdown();
+      window.setInterval(updateCountdown, 1000);
+
+      openEnvelope.addEventListener("click", function () {
+        if (isOpening) return;
+        isOpening = true;
+        openEnvelope.setAttribute("aria-expanded", "true");
+        openingScreen.classList.add("is-opening");
+
+        window.setTimeout(function () {
+          document.body.classList.add("invite-opened");
+          invitation.hidden = false;
+          invitation.setAttribute("aria-hidden", "false");
+          requestAnimationFrame(function () {
+            invitation.classList.add("is-visible");
+          });
+        }, reducedMotion ? 0 : 520);
+
+        window.setTimeout(function () {
+          openingScreen.classList.add("is-dismissed");
+          invitationTitle.focus({ preventScroll: true });
+        }, reducedMotion ? 0 : 1000);
+
+        window.setTimeout(function () {
+          openingScreen.hidden = true;
+        }, reducedMotion ? 0 : 1700);
+      });
+
+      invitationTitle.setAttribute("tabindex", "-1");
+    }());
+  </script>
+</body>
+</html>

@@ -871,6 +871,61 @@
       text-align: center;
     }
 
+    .invitation-page[hidden] { display: none; }
+
+    .stage-two-poster {
+      display: grid;
+      width: 100%;
+      aspect-ratio: 1.21;
+      place-items: center;
+      margin-top: 12px;
+      overflow: hidden;
+      border: 1px solid #f1dce0;
+      border-radius: 14px;
+      background: #edf6fb;
+      box-shadow: 0 5px 16px rgba(125, 64, 81, .08);
+    }
+
+    .stage-two-poster img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      min-width: 0;
+      min-height: 0;
+      object-fit: contain;
+    }
+
+    .stage-nav {
+      display: flex;
+      width: 100%;
+      min-height: 36px;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      margin-top: 11px;
+      padding: 8px 12px;
+      border: 1px solid rgba(255, 255, 255, .35);
+      border-radius: 999px;
+      background: linear-gradient(145deg, #a54b60, #762c42);
+      box-shadow: 0 4px 10px rgba(116, 41, 63, .18);
+      color: #fff9f1;
+      font: inherit;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: .08em;
+      cursor: pointer;
+    }
+
+    .stage-nav:hover { filter: brightness(1.08); }
+    .stage-nav:focus-visible { outline: 2px solid #c36b7d; outline-offset: 3px; }
+
+    .stage-nav-back {
+      border-color: #e7cbd2;
+      background: rgba(255, 255, 255, .72);
+      box-shadow: none;
+      color: #8d4258;
+    }
+
     .calendar-card {
       margin-top: 12px;
       padding: 10px 11px 9px;
@@ -1075,6 +1130,8 @@
       .phone-screen { padding: 11px 12px 13px; border-radius: 32px; }
       .device-status { margin-bottom: 10px; }
       .calendar-card { margin-top: 10px; padding: 8px 9px; }
+      .stage-two-poster { margin-top: 10px; }
+      .stage-nav { margin-top: 9px; }
       .calendar-weekdays, .calendar-days { gap: 2px; }
       .calendar-days span { font-size: 7px; }
       .countdown { margin-top: 10px; }
@@ -1149,60 +1206,83 @@
             <span class="status-mark" aria-hidden="true">● ● ●</span>
           </div>
 
-          <header class="phone-heading">
-            <p class="phone-kicker">TRÂN TRỌNG KÍNH MỜI</p>
-            <h1 id="invitation-title">LỄ TỐT NGHIỆP</h1>
-            <span class="phone-name">Nguyễn Văn Ngọc</span>
-            <p class="phone-intro">Mong bạn đến chung vui trong ngày đặc biệt, khép lại một hành trình và mở ra những ước mơ mới.</p>
-          </header>
+          <section class="invitation-page" id="invitationPageTwo" aria-label="Thông tin buổi lễ">
+            <header class="phone-heading">
+              <p class="phone-kicker">THÔNG TIN BUỔI LỄ</p>
+              <h1 id="stage-two-title">LỄ TỐT NGHIỆP</h1>
+              <span class="phone-name">Nguyễn Văn Ngọc</span>
+              <p class="phone-intro">Mong bạn đến chung vui trong ngày đặc biệt, khép lại một hành trình và mở ra những ước mơ mới.</p>
+            </header>
 
-          <section class="calendar-card" aria-label="Lịch tháng 12 năm 2026">
-            <div class="calendar-heading"><span>THÁNG 12</span><strong>2026</strong></div>
-            <div class="calendar-weekdays" aria-hidden="true">
-              <span>CN</span><span>T2</span><span>T3</span><span>T4</span><span>T5</span><span>T6</span><span>T7</span>
+            <section class="venue-card" aria-label="Địa điểm tổ chức">
+              <div class="map-illustration" aria-hidden="true">
+                <svg viewBox="0 0 152 132" fill="none">
+                  <rect width="152" height="132" fill="#E8F0E4"/>
+                  <path d="M-8 22 161 82M8 145 124-10M-5 102 161 30" stroke="#fff" stroke-width="15"/>
+                  <path d="m-8 22 169 60M8 145 124-10M-5 102 161 30" stroke="#D8D6C9" stroke-width="2"/>
+                  <path d="m-2 111 51-38 38 7 28-29" stroke="#8BB9D5" stroke-width="5" stroke-linecap="round"/>
+                  <path d="M94 61c0-12 9-21 20-21s20 9 20 21c0 15-20 35-20 35S94 76 94 61Z" fill="#B63F56"/>
+                  <circle cx="114" cy="61" r="7" fill="#FFF8F4"/>
+                </svg>
+              </div>
+              <div class="venue-copy">
+                <span class="venue-kicker">THỨ BẢY · 8H00</span>
+                <strong>Hội trường E3-05.01</strong>
+                <small>Phân khu Đào tạo E1, Khu Công nghệ cao, Phường Tăng Nhơn Phú, TP. HCM</small>
+                <a class="venue-link" href="https://www.google.com/maps/search/?api=1&amp;query=HUTECH+Thu+Duc+Campus+Khu+C%C3%B4ng+ngh%E1%BB%87+cao+TP.HCM" target="_blank" rel="noopener noreferrer">⌖ Mở bản đồ ↗</a>
+              </div>
+            </section>
+
+            <div class="stage-two-poster">
+              <img src="graduation-photo.jpg" alt="Poster mời lễ tốt nghiệp của Nguyễn Văn Ngọc">
             </div>
-            <div class="calendar-days">
-              <span class="calendar-empty"></span><span>1</span><span>2</span><span>3</span><span>4</span><span class="event-day" aria-label="Ngày 5, ngày lễ tốt nghiệp">5</span><span>6</span>
-              <span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span><span>13</span>
-              <span>14</span><span>15</span><span>16</span><span>17</span><span>18</span><span>19</span><span>20</span>
-              <span>21</span><span>22</span><span>23</span><span>24</span><span>25</span><span>26</span><span>27</span>
-              <span>28</span><span>29</span><span>30</span><span>31</span><span class="calendar-empty"></span><span class="calendar-empty"></span><span class="calendar-empty"></span>
-            </div>
+
+            <button class="stage-nav" id="showCalendarPage" type="button" aria-controls="invitationPageThree">
+              XEM LỊCH VÀ ĐẾM NGƯỢC <span aria-hidden="true">→</span>
+            </button>
           </section>
 
-          <section class="countdown" aria-label="Đếm ngược đến lễ tốt nghiệp">
-            <p class="countdown-title">ĐẾM NGƯỢC ĐẾN NGÀY TRỌNG ĐẠI</p>
-            <div class="countdown-grid">
-              <div class="countdown-cell"><strong data-countdown="days">--</strong><small>NGÀY</small></div>
-              <div class="countdown-cell"><strong data-countdown="hours">--</strong><small>GIỜ</small></div>
-              <div class="countdown-cell"><strong data-countdown="minutes">--</strong><small>PHÚT</small></div>
-              <div class="countdown-cell"><strong data-countdown="seconds">--</strong><small>GIÂY</small></div>
-            </div>
-          </section>
+          <section class="invitation-page" id="invitationPageThree" aria-label="Lịch và đếm ngược" hidden>
+            <header class="phone-heading">
+              <p class="phone-kicker">TRÂN TRỌNG KÍNH MỜI</p>
+              <h1 id="invitation-title">LỄ TỐT NGHIỆP</h1>
+              <span class="phone-name">Nguyễn Văn Ngọc</span>
+              <p class="phone-intro">Hẹn gặp bạn trong ngày vui và cùng lưu giữ khoảnh khắc đáng nhớ.</p>
+            </header>
 
-          <section class="venue-card" aria-label="Địa điểm tổ chức">
-            <div class="map-illustration" aria-hidden="true">
-              <svg viewBox="0 0 152 132" fill="none">
-                <rect width="152" height="132" fill="#E8F0E4"/>
-                <path d="M-8 22 161 82M8 145 124-10M-5 102 161 30" stroke="#fff" stroke-width="15"/>
-                <path d="m-8 22 169 60M8 145 124-10M-5 102 161 30" stroke="#D8D6C9" stroke-width="2"/>
-                <path d="m-2 111 51-38 38 7 28-29" stroke="#8BB9D5" stroke-width="5" stroke-linecap="round"/>
-                <path d="M94 61c0-12 9-21 20-21s20 9 20 21c0 15-20 35-20 35S94 76 94 61Z" fill="#B63F56"/>
-                <circle cx="114" cy="61" r="7" fill="#FFF8F4"/>
-              </svg>
-            </div>
-            <div class="venue-copy">
-              <span class="venue-kicker">THỨ BẢY · 8H00</span>
-              <strong>Hội trường E3-05.01</strong>
-              <small>Phân khu Đào tạo E1, Khu Công nghệ cao, Phường Tăng Nhơn Phú, TP. HCM</small>
-              <a class="venue-link" href="https://www.google.com/maps/search/?api=1&amp;query=HUTECH+Thu+Duc+Campus+Khu+C%C3%B4ng+ngh%E1%BB%87+cao+TP.HCM" target="_blank" rel="noopener noreferrer">⌖ Mở bản đồ ↗</a>
-            </div>
-          </section>
+            <section class="calendar-card" aria-label="Lịch tháng 12 năm 2026">
+              <div class="calendar-heading"><span>THÁNG 12</span><strong>2026</strong></div>
+              <div class="calendar-weekdays" aria-hidden="true">
+                <span>CN</span><span>T2</span><span>T3</span><span>T4</span><span>T5</span><span>T6</span><span>T7</span>
+              </div>
+              <div class="calendar-days">
+                <span class="calendar-empty"></span><span>1</span><span>2</span><span>3</span><span>4</span><span class="event-day" aria-label="Ngày 5, ngày lễ tốt nghiệp">5</span><span>6</span>
+                <span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span><span>13</span>
+                <span>14</span><span>15</span><span>16</span><span>17</span><span>18</span><span>19</span><span>20</span>
+                <span>21</span><span>22</span><span>23</span><span>24</span><span>25</span><span>26</span><span>27</span>
+                <span>28</span><span>29</span><span>30</span><span>31</span><span class="calendar-empty"></span><span class="calendar-empty"></span><span class="calendar-empty"></span>
+              </div>
+            </section>
 
-          <div class="phone-closing">
-            <span>Hẹn gặp bạn trong ngày vui!</span>
-            <img src="vuiyp-sticker.jpg" alt="Sticker hoạt hình thả tim">
-          </div>
+            <section class="countdown" aria-label="Đếm ngược đến lễ tốt nghiệp">
+              <p class="countdown-title">THỜI GIAN CÒN LẠI</p>
+              <div class="countdown-grid">
+                <div class="countdown-cell"><strong data-countdown="days">--</strong><small>NGÀY</small></div>
+                <div class="countdown-cell"><strong data-countdown="hours">--</strong><small>GIỜ</small></div>
+                <div class="countdown-cell"><strong data-countdown="minutes">--</strong><small>PHÚT</small></div>
+                <div class="countdown-cell"><strong data-countdown="seconds">--</strong><small>GIÂY</small></div>
+              </div>
+            </section>
+
+            <div class="phone-closing">
+              <span>Hẹn gặp bạn trong ngày vui!</span>
+              <img src="vuiyp-sticker.jpg" alt="Sticker hoạt hình thả tim">
+            </div>
+
+            <button class="stage-nav stage-nav-back" id="showVenuePage" type="button" aria-controls="invitationPageTwo">
+              <span aria-hidden="true">←</span> QUAY LẠI THÔNG TIN
+            </button>
+          </section>
         </div>
       </div>
       <div class="phone-podium" aria-hidden="true"></div>
@@ -1214,6 +1294,11 @@
       const openEnvelope = document.getElementById("openEnvelope");
       const invitation = document.getElementById("invitation");
       const invitationTitle = document.getElementById("invitation-title");
+      const stageTwoTitle = document.getElementById("stage-two-title");
+      const invitationPageTwo = document.getElementById("invitationPageTwo");
+      const invitationPageThree = document.getElementById("invitationPageThree");
+      const showCalendarPage = document.getElementById("showCalendarPage");
+      const showVenuePage = document.getElementById("showVenuePage");
       const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       const eventTime = new Date("2026-12-05T08:00:00+07:00").getTime();
       const countdownValues = {
@@ -1235,6 +1320,21 @@
 
       updateCountdown();
       window.setInterval(updateCountdown, 1000);
+
+      function showInvitationPage(showCalendar) {
+        invitationPageTwo.hidden = showCalendar;
+        invitationPageThree.hidden = !showCalendar;
+        invitation.scrollIntoView({ block: "start", behavior: reducedMotion ? "auto" : "smooth" });
+        (showCalendar ? invitationTitle : stageTwoTitle).focus({ preventScroll: true });
+      }
+
+      showCalendarPage.addEventListener("click", function () {
+        showInvitationPage(true);
+      });
+
+      showVenuePage.addEventListener("click", function () {
+        showInvitationPage(false);
+      });
 
       openEnvelope.addEventListener("click", function () {
         if (isOpening) return;
